@@ -1,0 +1,304 @@
+{
+  "inventory": {
+    "gateway": {
+      "window_bytes": 1360,
+      "max_queued": 7
+    },
+    "gauges": {
+      "x": {
+        "mounts": [
+          "foot-a",
+          "foot-b"
+        ],
+        "profiles": [
+          "A",
+          "B"
+        ]
+      },
+      "y": {
+        "mounts": [
+          "rail"
+        ],
+        "profiles": [
+          "B"
+        ]
+      }
+    },
+    "use": {
+      "align": {
+        "max_gap_ms": 3,
+        "min_points": 3
+      },
+      "trend": {
+        "max_gap_ms": 20
+      }
+    }
+  },
+  "events": [
+    [
+      0,
+      "x",
+      "online",
+      {
+        "boot": "x1",
+        "mount": "foot-a",
+        "profile": "A",
+        "oldest": 1,
+        "newest": 12
+      }
+    ],
+    [
+      0,
+      "y",
+      "online",
+      {
+        "boot": "y1",
+        "mount": "rail",
+        "profile": "B",
+        "oldest": 7,
+        "newest": 11
+      }
+    ],
+    [
+      1,
+      "x",
+      "delta",
+      {
+        "boot": "x1",
+        "mount": "foot-a",
+        "profile": "A",
+        "seq": 7,
+        "ref": "r6",
+        "at_ms": 11,
+        "offset": 2,
+        "bytes": 180
+      }
+    ],
+    [
+      2,
+      "x",
+      "delta",
+      {
+        "boot": "x1",
+        "mount": "foot-a",
+        "profile": "A",
+        "seq": 8,
+        "ref": "r6",
+        "at_ms": 13,
+        "offset": 4,
+        "bytes": 180
+      }
+    ],
+    [
+      3,
+      "y",
+      "reference",
+      {
+        "boot": "y1",
+        "mount": "rail",
+        "profile": "B",
+        "seq": 7,
+        "id": "r7",
+        "at_ms": 4,
+        "base": 70,
+        "bytes": 390
+      }
+    ],
+    [
+      4,
+      "y",
+      "delta",
+      {
+        "boot": "y1",
+        "mount": "rail",
+        "profile": "B",
+        "seq": 8,
+        "ref": "r7",
+        "at_ms": 6,
+        "offset": 3,
+        "bytes": 95
+      }
+    ],
+    [
+      5,
+      "x",
+      "cache",
+      {
+        "boot": "x1",
+        "references": {
+          "r6": {
+            "bytes": 860,
+            "valid_until": 11
+          },
+          "r9": {
+            "bytes": 620,
+            "valid_until": 20
+          }
+        }
+      }
+    ],
+    [
+      6,
+      "desk",
+      "request",
+      {
+        "gauges": [
+          "x",
+          "y"
+        ],
+        "purpose": "align"
+      }
+    ],
+    [
+      6,
+      "y",
+      "delta",
+      {
+        "boot": "y1",
+        "mount": "rail",
+        "profile": "B",
+        "seq": 9,
+        "ref": "r7",
+        "at_ms": 8,
+        "offset": 4,
+        "bytes": 110
+      }
+    ],
+    [
+      7,
+      "x",
+      "disconnect",
+      {}
+    ],
+    [
+      8,
+      "desk",
+      "claimed",
+      {
+        "gauge": "y",
+        "purpose": "trend",
+        "request": "tr1",
+        "window": [
+          4,
+          6
+        ]
+      }
+    ],
+    [
+      9,
+      "x",
+      "online",
+      {
+        "boot": "x2",
+        "mount": "foot-b",
+        "profile": "B",
+        "oldest": 1,
+        "newest": 12
+      }
+    ],
+    [
+      10,
+      "x",
+      "delta",
+      {
+        "boot": "x2",
+        "mount": "foot-b",
+        "profile": "B",
+        "seq": 7,
+        "ref": "r6",
+        "at_ms": 25,
+        "offset": 9,
+        "bytes": 160
+      }
+    ],
+    [
+      10,
+      "x",
+      "reference",
+      {
+        "boot": "x1",
+        "mount": "foot-a",
+        "profile": "A",
+        "seq": 6,
+        "id": "r6",
+        "at_ms": 10,
+        "base": 80,
+        "bytes": 860
+      }
+    ],
+    [
+      11,
+      "x",
+      "cache",
+      {
+        "boot": "x2",
+        "references": {
+          "r6": {
+            "bytes": 1200,
+            "valid_until": 14
+          }
+        }
+      }
+    ],
+    [
+      12,
+      "desk",
+      "claim",
+      {
+        "gauge": "x",
+        "purpose": "align",
+        "request": "al1",
+        "window": [
+          10,
+          13
+        ]
+      }
+    ],
+    [
+      13,
+      "x",
+      "reference",
+      {
+        "boot": "x2",
+        "mount": "foot-b",
+        "profile": "B",
+        "seq": 6,
+        "id": "r6",
+        "at_ms": 24,
+        "base": 102,
+        "bytes": 1200
+      }
+    ],
+    [
+      14,
+      "x",
+      "reference",
+      {
+        "boot": "x1",
+        "mount": "foot-a",
+        "profile": "A",
+        "seq": 6,
+        "id": "r6",
+        "at_ms": 10,
+        "base": 83,
+        "bytes": 860,
+        "revision": 2
+      }
+    ],
+    [
+      15,
+      "desk",
+      "inspect",
+      {
+        "gauges": [
+          "x",
+          "y"
+        ],
+        "claims": [
+          "al1",
+          "tr1"
+        ]
+      }
+    ]
+  ]
+}
